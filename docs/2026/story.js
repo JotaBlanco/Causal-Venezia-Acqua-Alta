@@ -17,7 +17,10 @@
   // ---------------------------------------------------------------- helpers
   const redraws = [];
   function prep(c, square) {
-    const d = Math.min(devicePixelRatio || 1, 2), w = c.clientWidth, h = square ? w : +c.getAttribute('height');
+    // The design height lives in data-h: the height attribute itself is overwritten with device pixels below.
+    if (!c.dataset.h) c.dataset.h = c.getAttribute('height');
+    const d = Math.min(devicePixelRatio || 1, 2), w = c.clientWidth;
+    const h = square ? w : Math.round(Math.min(+c.dataset.h, Math.max(190, innerHeight * 0.6), Math.max(190, w * 0.8)));
     c.style.height = h + 'px'; c.width = Math.round(w * d); c.height = Math.round(h * d);
     const x = c.getContext('2d'); x.setTransform(d, 0, 0, d, 0, 0); x.clearRect(0, 0, w, h);
     return { x, w, h };
