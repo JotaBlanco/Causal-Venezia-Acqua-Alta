@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Venice acqua alta, twice</title>
+<meta name="description" content="The same problem solved twice by the same person: by hand in 2020, and with an AI assistant in 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  html, body { height: 100%; }
+  body { display: flex; flex-direction: column; min-height: 100%; background: var(--ink); overflow-x: hidden; }
+  header { padding: clamp(1.5rem, 4vw, 3rem) clamp(1rem, 5vw, 4rem) 0; display: flex; flex-direction: column; gap: 1rem; max-width: 1200px; width: 100%; margin: 0 auto; position: relative; z-index: 2; }
+  header p.lede { max-width: 56ch; color: var(--muted); font-size: 1.1rem; }
+  h1 em { font-style: italic; color: var(--gold); }
+  main { flex: 1; position: relative; display: flex; align-items: stretch; }
+  #sea { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; z-index: 0; }
+  .doors { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1rem, 3vw, 2.5rem); max-width: 1200px; width: 100%; margin: 0 auto; padding: clamp(1.5rem, 4vw, 3rem) clamp(1rem, 5vw, 4rem) clamp(2rem, 5vw, 4rem); align-items: end; }
+  .door { display: flex; flex-direction: column; gap: 0.7rem; padding: clamp(1.2rem, 2.5vw, 2rem); border: 1px solid var(--line); border-radius: 4px 4px 0 0; border-bottom: 0; background: linear-gradient(180deg, rgba(16,53,64,0.92), rgba(11,38,46,0.6)); text-decoration: none; color: var(--stone); min-height: 20rem; transition: transform 0.25s, border-color 0.25s; }
+  .door:hover, .door:focus-visible { transform: translateY(-6px); border-color: var(--gold); color: var(--stone); }
+  .door .year { font-family: var(--display); font-size: clamp(3.4rem, 9vw, 6.5rem); line-height: 0.9; }
+  .door.then .year { color: var(--muted); }
+  .door.now .year { color: var(--verdigris); }
+  .door ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 0.25rem; color: var(--muted); font-size: 0.95rem; }
+  .door .stat { font-family: var(--mono); font-size: 0.86rem; color: var(--stone); border-top: 1px solid var(--line); padding-top: 0.7rem; margin-top: auto; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+  .door .go { font-family: var(--mono); font-size: 0.82rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); }
+  #gauge { position: fixed; z-index: 3; right: clamp(0.6rem, 2vw, 1.5rem); bottom: 0.8rem; font-family: var(--mono); font-size: 0.74rem; color: var(--muted); text-align: right; background: rgba(6,24,30,0.7); padding: 0.3rem 0.5rem; border-radius: 3px; }
+  #gauge b { color: var(--stone); font-weight: 500; }
+  @media (max-width: 720px) { .doors { grid-template-columns: 1fr; } .door { min-height: 0; border-bottom: 1px solid var(--line); border-radius: 4px; } }
+</style>
+</head>
+<body>
+<header>
+  <span class="eyebrow">Punta della Salute · 45.43° N 12.34° E</span>
+  <h1>Venice <em>acqua alta</em>, twice</h1>
+  <p class="lede">One question, how high will the water get in Venice, answered twice by the same person. First by hand in 2020. Then again in 2026, working with an AI assistant. Pick a door.</p>
+</header>
+<main>
+  <canvas id="sea" aria-hidden="true"></canvas>
+  <div class="doors">
+    <a class="door then" href="2020/">
+      <span class="eyebrow">Javier Blanco · June 2020</span>
+      <span class="year">2020</span>
+      <h3>By hand</h3>
+      <ul>
+        <li>A causal diagram drawn first</li>
+        <li>Prophet with nine tidal seasonalities</li>
+        <li>Sinking and sea-level rise removed from the target</li>
+        <li>Slides and six notebooks</li>
+      </ul>
+      <div class="stat"><span>R² 0.69 on 2010–2015</span><span>error 15.7 cm</span></div>
+      <span class="go">Open the original →</span>
+    </a>
+    <a class="door now" href="2026/">
+      <span class="eyebrow">Javier Blanco + Claude · December 2026</span>
+      <span class="year">2026</span>
+      <h3>AI-assisted</h3>
+      <ul>
+        <li>Wind and pressure over the whole Adriatic</li>
+        <li>A grey-box model that finds the 21-hour seiche on its own</li>
+        <li>Counterfactuals, and MOSE as a real intervention</li>
+        <li>An interactive story you can play with</li>
+      </ul>
+      <div class="stat"><span>R² 0.95 on 2010–2015</span><span>error 6.1 cm</span></div>
+      <span class="go">Open the new study →</span>
+    </a>
+  </div>
+  <div id="gauge">astronomical tide at Punta della Salute, now<br><b id="gv">…</b></div>
+</main>
+<script>
+// The water behind the doors sits at the astronomical tide predicted for this very hour by the 2026 model.
+(async function () {
+  const c = document.getElementById('sea'), x = c.getContext('2d');
+  let level = 37, tide = 0, W = 0, H = 0;
+  function size() { const d = devicePixelRatio || 1; W = innerWidth; H = innerHeight; c.width = W * d; c.height = H * d; x.setTransform(d, 0, 0, d, 0, 0); }
+  addEventListener('resize', size); size();
+  try {
+    const j = await (await fetch('2026/data/tide_now.json')).json();
+    const h = (Date.now() - Date.parse(j.t0)) / 36e5, i = Math.floor(h);
+    if (i >= 0 && i + 1 < j.cm.length) { tide = j.cm[i] + (j.cm[i + 1] - j.cm[i]) * (h - i); level = j.mean_level_cm + tide; const rising = j.cm[i + 1] > j.cm[i];
+      document.getElementById('gv').textContent = (level >= 0 ? '+' : '') + level.toFixed(0) + ' cm above the 1897 datum, ' + (rising ? 'rising' : 'falling'); }
+    else document.getElementById('gv').textContent = 'outside the precomputed window';
+  } catch (e) { document.getElementById('gv').textContent = 'unavailable offline'; }
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function draw(t) {
+    x.clearRect(0, 0, W, H);
+    // -60 cm .. +200 cm mapped onto the lower 70% of the stage
+    const y0 = H * (1 - 0.12 - 0.5 * (level + 60) / 260);
+    for (let k = 0; k < 3; k++) {
+      x.beginPath(); x.moveTo(0, H);
+      for (let px = 0; px <= W; px += 8) x.lineTo(px, y0 + k * 14 + Math.sin(px / (90 + 30 * k) + t / (1400 + 500 * k)) * (5 - k) + Math.sin(px / 37 + t / 900) * 1.5);
+      x.lineTo(W, H); x.closePath(); x.fillStyle = ['rgba(92,192,173,0.20)', 'rgba(92,192,173,0.16)', 'rgba(11,38,46,0.9)'][k]; x.fill();
+    }
+    x.strokeStyle = 'rgba(236,230,216,0.18)'; x.fillStyle = 'rgba(148,173,176,0.7)'; x.font = '11px "IBM Plex Mono", monospace'; x.lineWidth = 1;
+    for (let cm = -50; cm <= 190; cm += 10) { const y = H * (1 - 0.12 - 0.5 * (cm + 60) / 260); x.beginPath(); x.moveTo(0, y); x.lineTo(cm % 50 === 0 ? 18 : 9, y); x.stroke(); if (cm % 50 === 0) x.fillText((cm > 0 ? '+' : '') + cm, 22, y + 4); }
+    if (!still) requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+/* One visual world: the lagoon at night. Istrian-stone text on deep teal, Venetian-red for flood,
+   verdigris for water, gold for the Moon. Layout: a narrow reading column with wide instrument panels. */
+:root {
+  color-scheme: dark;
+  --ink: #06181e;
+  --lagoon: #0b262e;
+  --panel: #103540;
+  --line: #23505c;
+  --stone: #ece6d8;
+  --muted: #94adb0;
+  --brick: #e2694a;
+  --verdigris: #5cc0ad;
+  --gold: #e6b955;
+  --sky: #5aa2dc;
+  --violet: #a994d8;
+  --display: "Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif;
+  --body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--lagoon); color: var(--stone); font-family: var(--body); font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+a { color: var(--verdigris); text-underline-offset: 3px; }
+a:hover { color: var(--gold); }
+h1, h2, h3 { font-family: var(--display); font-weight: 500; line-height: 1.08; text-wrap: balance; margin: 0; letter-spacing: -0.01em; }
+h1 { font-size: clamp(2.6rem, 7vw, 5.4rem); }
+h2 { font-size: clamp(1.9rem, 4vw, 3rem); }
+h3 { font-size: 1.35rem; }
+p { margin: 0; }
+.num, .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.eyebrow { font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
+.muted { color: var(--muted); }
+button, select, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.btn { background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 0.35rem 0.9rem; font-size: 0.86rem; color: var(--stone); transition: background 0.15s, border-color 0.15s; }
+.btn:hover { border-color: var(--verdigris); }
+.btn[aria-pressed="true"], .btn.on { background: var(--verdigris); border-color: var(--verdigris); color: var(--ink); font-weight: 600; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

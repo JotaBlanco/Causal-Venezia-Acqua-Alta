@@ -1,0 +1,317 @@
+{
+ "mean_level_counterfactual": {
+  "1984-1999": {
+   "years": 16,
+   "mean_level_cm": 21.918313521545315,
+   "observed_ge110": 48,
+   "if_mean_level_of_1984_1992": 36,
+   "if_mean_level_of_1897_datum": 4,
+   "observed_ge140": 2,
+   "ge140_if_1897_datum": 0
+  },
+  "2000-2009": {
+   "years": 10,
+   "mean_level_cm": 27.050933135215452,
+   "observed_ge110": 46,
+   "if_mean_level_of_1984_1992": 23,
+   "if_mean_level_of_1897_datum": 5,
+   "observed_ge140": 5,
+   "ge140_if_1897_datum": 0
+  },
+  "2010-2015": {
+   "years": 6,
+   "mean_level_cm": 34.70974871919981,
+   "observed_ge110": 49,
+   "if_mean_level_of_1984_1992": 9,
+   "if_mean_level_of_1897_datum": 2,
+   "observed_ge140": 4,
+   "ge140_if_1897_datum": 0
+  }
+ },
+ "venice_vs_trieste": {
+  "extra_sinking_of_venice_cm (1975-2015 vs 1890-1930)": 10.281583175932782,
+  "trend_mm_per_yr_full_record": {
+   "venice": 2.624712024947939,
+   "trieste": 1.413000543881433
+  },
+  "trend_mm_per_yr_1993_2024": {
+   "venice": 4.791550586510265,
+   "trieste": 3.078109726295212
+  },
+  "venice_rise_1890s_to_2015_2024_cm": 29.700739130434783,
+  "trieste_rise_same_cm": 15.855049407114484
+ },
+ "storm_peaks": {
+  "1986-02-01": {
+   "observed_cm": 159.0,
+   "when_utc": "1986-02-01 03:00:00",
+   "tide": 34.8,
+   "mean level (relative sea-level rise since 1897)": 21.1,
+   "seasonal cycle": -1.4,
+   "wind": 59.7,
+   "pressure": 20.2,
+   "unexplained": 24.4
+  },
+  "2008-12-01": {
+   "observed_cm": 152.0,
+   "when_utc": "2008-12-01 10:00:00",
+   "tide": 35.7,
+   "mean level (relative sea-level rise since 1897)": 25.9,
+   "seasonal cycle": 7.7,
+   "wind": 43.2,
+   "pressure": 32.3,
+   "unexplained": 7.2
+  },
+  "2012-11-11": {
+   "observed_cm": 148.0,
+   "when_utc": "2012-11-11 08:00:00",
+   "tide": 46.1,
+   "mean level (relative sea-level rise since 1897)": 28.0,
+   "seasonal cycle": 7.8,
+   "wind": 37.8,
+   "pressure": 10.8,
+   "unexplained": 17.5
+  },
+  "2018-10-29": {
+   "observed_cm": 154.59,
+   "when_utc": "2018-10-29 13:00:00",
+   "tide": 14.2,
+   "mean level (relative sea-level rise since 1897)": 35.6,
+   "seasonal cycle": 7.0,
+   "wind": 67.3,
+   "pressure": 14.4,
+   "unexplained": 16.2
+  },
+  "2019-11-12": {
+   "observed_cm": 189.57,
+   "when_utc": "2019-11-12 21:00:00",
+   "tide": 30.7,
+   "mean level (relative sea-level rise since 1897)": 33.1,
+   "seasonal cycle": 7.8,
+   "wind": 51.4,
+   "pressure": 23.7,
+   "unexplained": 42.8
+  },
+  "2022-11-22": {
+   "observed_cm": 178.01,
+   "when_utc": "2022-11-22 09:00:00",
+   "tide": 35.6,
+   "mean level (relative sea-level rise since 1897)": 30.3,
+   "seasonal cycle": 8.0,
+   "wind": 40.9,
+   "pressure": 24.2,
+   "unexplained": 39.0
+  }
+ },
+ "mose": {
+  "closures_total": 165,
+  "first": "2020-10-03",
+  "last": "2026-11-27",
+  "per_year": {
+   "2020": 13,
+   "2021": 20,
+   "2022": 11,
+   "2023": 25,
+   "2024": 28,
+   "2025": 27,
+   "2026": 41
+  },
+  "sea_side_max_cm": 204.0,
+  "lagoon_vs_sea_ge110": {
+   "2020": {
+    "ge110_lagoon": 2,
+    "ge110_open_sea": 16
+   },
+   "2021": {
+    "ge110_lagoon": 0,
+    "ge110_open_sea": 10
+   },
+   "2022": {
+    "ge110_lagoon": 0,
+    "ge110_open_sea": 8
+   },
+   "2023": {
+    "ge110_lagoon": 0,
+    "ge110_open_sea": 18
+   },
+   "2024": {
+    "ge110_lagoon": 1,
+    "ge110_open_sea": 9
+   },
+   "2025": {
+    "ge110_lagoon": 0,
+    "ge110_open_sea": 7
+   }
+  }
+ },
+ "gauge_aware_correction_lido_2016_2025": {
+  "1": {
+   "error_autocorrelation": 0.8977086363826529,
+   "rmse_cm_after_correction": 2.7547285217655433
+  },
+  "3": {
+   "error_autocorrelation": 0.6576132147868072,
+   "rmse_cm_after_correction": 4.70686496375302
+  },
+  "6": {
+   "error_autocorrelation": 0.3242554585312093,
+   "rmse_cm_after_correction": 5.908697027794473
+  },
+  "12": {
+   "error_autocorrelation": 0.30135641186289636,
+   "rmse_cm_after_correction": 5.9515643665403015
+  },
+  "24": {
+   "error_autocorrelation": 0.6561354482535224,
+   "rmse_cm_after_correction": 4.7037934871910725
+  },
+  "48": {
+   "error_autocorrelation": 0.4131066091738643,
+   "rmse_cm_after_correction": 5.6647540833122205
+  }
+ },
+ "scores": {
+  "punta_salute": {
+   "tide": {
+    "train": {
+     "rmse": 14.27,
+     "mae": 10.55,
+     "r2": 0.758,
+     "events": 95,
+     "hits": 0,
+     "false_alarms": 0,
+     "peak_bias": -52.2
+    },
+    "test": {
+     "rmse": 15.04,
+     "mae": 11.38,
+     "r2": 0.713,
+     "events": 49,
+     "hits": 0,
+     "false_alarms": 0,
+     "peak_bias": -43.7
+    }
+   },
+   "ib": {
+    "train": {
+     "rmse": 9.75,
+     "mae": 7.27,
+     "r2": 0.887,
+     "events": 95,
+     "hits": 1,
+     "false_alarms": 4,
+     "peak_bias": -30.9
+    },
+    "test": {
+     "rmse": 10.32,
+     "mae": 7.74,
+     "r2": 0.865,
+     "events": 49,
+     "hits": 4,
+     "false_alarms": 7,
+     "peak_bias": -23.7
+    }
+   },
+   "blackbox": {
+    "train": {
+     "rmse": 7.45,
+     "mae": 5.93,
+     "r2": 0.934,
+     "events": 95,
+     "hits": 31,
+     "false_alarms": 2,
+     "peak_bias": -12.5
+    },
+    "test": {
+     "rmse": 11.44,
+     "mae": 9.04,
+     "r2": 0.834,
+     "events": 49,
+     "hits": 8,
+     "false_alarms": 0,
+     "peak_bias": -25.7
+    }
+   },
+   "fir": {
+    "train": {
+     "rmse": 6.22,
+     "mae": 4.81,
+     "r2": 0.954,
+     "events": 95,
+     "hits": 43,
+     "false_alarms": 11,
+     "peak_bias": -7.7
+    },
+    "test": {
+     "rmse": 6.43,
+     "mae": 4.9,
+     "r2": 0.947,
+     "events": 49,
+     "hits": 28,
+     "false_alarms": 8,
+     "peak_bias": -6.1
+    }
+   },
+   "osc": {
+    "train": {
+     "rmse": 5.95,
+     "mae": 4.6,
+     "r2": 0.958,
+     "events": 95,
+     "hits": 47,
+     "false_alarms": 7,
+     "peak_bias": -7.6
+    },
+    "test": {
+     "rmse": 6.13,
+     "mae": 4.67,
+     "r2": 0.952,
+     "events": 49,
+     "hits": 28,
+     "false_alarms": 7,
+     "peak_bias": -6.1
+    }
+   },
+   "osc+gbm": {
+    "train": {
+     "rmse": 4.87,
+     "mae": 3.78,
+     "r2": 0.972,
+     "events": 95,
+     "hits": 58,
+     "false_alarms": 7,
+     "peak_bias": -5.0
+    },
+    "test": {
+     "rmse": 6.24,
+     "mae": 4.75,
+     "r2": 0.951,
+     "events": 49,
+     "hits": 29,
+     "false_alarms": 9,
+     "peak_bias": -4.8
+    }
+   }
+  },
+  "lido_2016_2025": {
+   "tide": {
+    "rmse": 14.98,
+    "mae": 10.82,
+    "r2": 0.728,
+    "events": 103,
+    "hits": 0,
+    "false_alarms": 0,
+    "peak_bias": -46.2
+   },
+   "osc": {
+    "rmse": 6.26,
+    "mae": 4.79,
+    "r2": 0.953,
+    "events": 103,
+    "hits": 65,
+    "false_alarms": 10,
+    "peak_bias": -8.3
+   }
+  }
+ }
+}

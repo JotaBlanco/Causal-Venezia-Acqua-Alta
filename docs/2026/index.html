@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Venice acqua alta, the 2026 study</title>
+<meta name="description" content="Tide, wind, pressure, a sloshing sea and a sinking city: a physics-shaped model of Venice's water level, with counterfactuals.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="story.css">
+</head>
+<body>
+<nav class="top"><a href="../">← Both studies</a><span class="chapters" id="chapnav"></span><a href="../2020/">The 2020 study →</a></nav>
+
+<header class="hero">
+  <div class="col">
+    <span class="eyebrow">December 2026 · Javier Blanco, with Claude</span>
+    <h1>The third of the water that the Moon <em>does not</em> explain</h1>
+    <p class="lede">In 2020 I modelled Venice's water level with the Moon, the Sun, a sinking city and a rising sea. It explained 69% of the variance and none of the floods. This is the same problem six years later, with the weather put back in.</p>
+  </div>
+  <div class="herostats">
+    <div><span class="k">Hourly error, 2010–2015</span><span class="v"><s>15.7</s> → 6.1 <small>cm</small></span></div>
+    <div><span class="k">Variance explained</span><span class="v"><s>0.69</s> → 0.95</span></div>
+    <div><span class="k">Same model, other gauge, 2016–2025</span><span class="v">6.3 <small>cm</small></span></div>
+    <div><span class="k">Seiche period the model found</span><span class="v">21.3 <small>h</small></span></div>
+  </div>
+</header>
+
+<main>
+
+<section id="recap" data-nav="2020">
+  <div class="col">
+    <span class="eyebrow">Where 2020 stopped</span>
+    <h2>A good tide table is not a flood forecast</h2>
+    <p>The 2020 model was Prophet with nine tidal periods. A plain harmonic fit of the same data reaches the same score, so the tool added nothing to the physics. What it produced was a tide table: correct rhythm, correct shape, and silent on every acqua alta.</p>
+    <p>Below are three weeks from the test period, ending with the flood of 11 November 2012. Switch between the two models.</p>
+  </div>
+  <figure class="lab">
+    <div class="controls" id="weekctl">
+      <button class="btn on" data-m="tide">Tide only (2020)</button>
+      <button class="btn" data-m="pred">Tide + weather (2026)</button>
+    </div>
+    <canvas id="week" class="chart" height="340"></canvas>
+    <figcaption>Hourly level at Punta della Salute, cm above the 1897 datum. The dashed line at 110 cm is where 14% of the city's footways are under water. Both models were trained on 1983–2009 only.</figcaption>
+  </figure>
+  <div class="col">
+    <p>What is left after removing the tide has a standard deviation of 14 cm and an hour-to-hour correlation of 0.98. Noise does not look like that. Weather does.</p>
+  </div>
+</section>
+
+<section id="moon" data-nav="Moon">
+  <div class="col">
+    <span class="eyebrow">Cause 1 · gravity</span>
+    <h2>Seven sine waves make the tide</h2>
+    <p>The Moon and the Sun pull the sea at fixed, known periods. Seven of them exceed one centimetre in Venice. Two matter most: M2, the Moon's twice-daily pull, and K1, a once-daily term that is unusually strong in the Adriatic.</p>
+    <p>Drag the Moon around the Earth. When Moon, Earth and Sun line up, M2 and S2 add and you get spring tides. At the quarters they cancel.</p>
+  </div>
+  <figure class="lab two">
+    <canvas id="orrery" class="square" height="380" aria-label="Sun, Earth and Moon. Drag the Moon."></canvas>
+    <div class="stack">
+      <div class="controls" id="constctl"></div>
+      <canvas id="tidecurve" class="chart" height="270"></canvas>
+      <div class="controls"><button class="btn" id="moonplay">Play</button><span class="mono muted" id="moonread"></span></div>
+    </div>
+    <figcaption>Amplitudes and periods are the ones fitted to 1983–2009 with nodal corrections. Phases in this toy are simplified so that the Moon's position on screen matches the curve. The curve shows 15 days from the Moon's current position.</figcaption>
+  </figure>
+  <div class="col">
+    <p class="aside"><b>One correction to 2020.</b> I had used the Sun's distance as a tidal regressor. It scored well, for the wrong reason. The Earth is closest to the Sun in early January, so that variable carries a yearly cycle, and Venice's sea level also has a yearly cycle of about 5 cm driven by weather and ocean heat. The regressor was standing in for the seasons. Here the yearly cycle is a separate, explicitly non-astronomical term.</p>
+  </div>
+</section>
+
+<section id="storm" data-nav="Storms">
+  <div class="col">
+    <span class="eyebrow">Cause 2 · weather</span>
+    <h2>The Adriatic is a long bathtub with Venice at the shallow end</h2>
+    <p>The sea is 800 km long, closed at the north and only tens of metres deep there. A south-easterly wind, the sirocco, blows straight up its axis and piles water against Venice. Low pressure lifts the surface further, about a centimetre per hectopascal.</p>
+    <p>Pick a storm and play it. The streaks are the reanalysis wind. The water surface is tilted by the surge the model computes from that wind and pressure.</p>
+  </div>
+  <figure class="lab wide">
+    <div class="controls" id="evctl"></div>
+    <div class="stormgrid">
+      <div class="scene" id="scene"><div class="tag" id="vtag">Venice</div><div class="scenehint mono">drag to rotate</div></div>
+      <div class="stack">
+        <canvas id="evchart" class="chart" height="250"></canvas>
+        <canvas id="evbars" class="chart" height="150"></canvas>
+      </div>
+    </div>
+    <div class="controls"><button class="btn" id="evplay">Pause</button><input type="range" id="evtime" min="0" max="143" value="0" step="0.1" aria-label="Time in the storm"><span class="mono" id="evread"></span></div>
+    <figcaption>Wind and pressure: ERA5 reanalysis on a 0.5° grid. Sea floor: ETOPO1. Levels at Venice are data and model output. The shape of the tilted surface along the basin is a schematic with the height exaggerated about 30,000 times. Storms before 2016 use the lagoon gauge, later ones the sea-side gauge at the Lido.</figcaption>
+  </figure>
+</section>
+
+<section id="seiche" data-nav="Seiche">
+  <div class="col">
+    <span class="eyebrow">Cause 2½ · memory</span>
+    <h2>When the wind stops, the sea keeps moving</h2>
+    <p>Water piled at one end of a basin does not drain quietly. It sloshes back and forth, and in the Adriatic one round trip takes about 21 hours. That is close to a day, so the returning wave can land on the next high tide. Many floods arrive a day after the storm.</p>
+    <p>I gave the model the form of a forced, damped oscillator and let the data choose the period. It chose <span class="mono">21.3 h</span> and <span class="mono">11.0 h</span>. Oceanographers measure 21.2–21.3 h and 10.8 h. A second model with 2,666 free weights and no oscillator in it rings at the same period.</p>
+  </div>
+  <figure class="lab">
+    <div class="controls sliders">
+      <label for="sspeed">Sirocco speed <output id="sspeedo" class="mono"></output></label><input type="range" id="sspeed" min="6" max="24" value="15" step="1">
+      <label for="sdur">Blowing for <output id="sduro" class="mono"></output></label><input type="range" id="sdur" min="3" max="60" value="24" step="1">
+    </div>
+    <canvas id="pulse" class="chart" height="320"></canvas>
+    <figcaption>Response of the fitted models at Venice to a steady south-easterly over the whole basin that then stops. Solid: the grey-box oscillator. Dotted: the free regression at its reference case (15 m/s for 24 h). Vertical ticks mark multiples of 21.3 h after the wind drops.</figcaption>
+  </figure>
+  <div class="col">
+    <p>The model also had to learn which wind direction matters, since it was given east and north components separately at five points. The direction it found for maximum pile-up is wind <i>from</i> 130°–149°. The axis of the Adriatic points to 135°.</p>
+  </div>
+</section>
+
+<section id="models" data-nav="Models">
+  <div class="col">
+    <span class="eyebrow">Scoreboard</span>
+    <h2>Physics first, then as little machine learning as possible</h2>
+    <p>Every model saw the same data: 1983–2009 to learn, 2010–2015 to be judged, the split used in 2020. Bars show the hourly error on the judged years.</p>
+  </div>
+  <figure class="lab">
+    <canvas id="board" class="chart" height="380"></canvas>
+    <figcaption>Root-mean-square error in cm, lower is better. The 2020 Prophet figure is the one reported then, on its adjusted target. "Floods caught" counts days that reached 110 cm in 2010–2015 (49 of them) for which the model also reached 110 cm.</figcaption>
+  </figure>
+  <div class="col">
+    <p><b>Three things stand out.</b> A black-box learner given the calendar and the raw weather does worse than a barometer and a tide table. The oscillator model beats the free regression with a twentieth of the parameters. And gradient boosting stacked on the physics improves the training score but not the test score, so I left it out.</p>
+    <p><b>The harder test.</b> I froze the model and moved it to a gauge it had never seen, on the sea side of the Lido, for 2016–2025. Only that gauge's own tide constants and datum were fitted, on earlier years. The error there is <span class="mono">6.3 cm</span> against <span class="mono">15.0 cm</span> for tide alone, and it catches 65 of 103 flood days with 10 false alarms.</p>
+    <p class="aside"><b>Where it still fails.</b> Peaks come out about 8 cm low on average. On 12 November 2019 it predicts 147 cm at the Lido against 190 cm observed. The missing 43 cm match what the literature attributes to a small, fast cyclone over the lagoon, worth about 37 cm, which a 30 km weather grid cannot see. No operational system caught it either.</p>
+  </div>
+</section>
+
+<section id="slow" data-nav="Rise">
+  <div class="col">
+    <span class="eyebrow">Cause 3 · the slow ones</span>
+    <h2>The city sank, and the sea rose under it</h2>
+    <p>Venice's mean level has climbed about 30 cm since the 1890s. Trieste, 115 km away on firmer ground, saw 16 cm. The difference is Venice going down, and most of it happened between 1930 and 1970, when industry at Marghera pumped groundwater from under the lagoon. Comparing the two cities before and after gives <span class="mono">10.3 cm</span> of extra sinking, the figure surveyors report.</p>
+  </div>
+  <figure class="lab">
+    <canvas id="sl" class="chart" height="320"></canvas>
+    <figcaption>Annual mean sea level relative to each station's 1890–1925 average. Venice: ISPRA, Punta della Salute. Trieste: PSMSL station 154. The shaded band is the difference.</figcaption>
+  </figure>
+  <div class="col">
+    <p>A higher mean level does not make storms stronger. It lets ordinary storms reach the pavement. Slide the mean level and replay three decades of real tides and weather on top of it.</p>
+  </div>
+  <figure class="lab">
+    <div class="controls sliders"><label for="tm">Mean sea level <output id="tmo" class="mono"></output></label><input type="range" id="tm" min="-5" max="140" value="35" step="1"></div>
+    <div class="tmgrid">
+      <div class="tmstats">
+        <div><span class="k">High waters ≥ 110 cm</span><span class="v" id="tm110"></span><span class="k">per year</span></div>
+        <div><span class="k">High waters ≥ 140 cm</span><span class="v" id="tm140"></span><span class="k">per year</span></div>
+        <div><span class="k">This mean level was reached</span><span class="v small" id="tmwhen"></span></div>
+      </div>
+      <canvas id="tmchart" class="chart" height="260"></canvas>
+    </div>
+    <figcaption>Each of the <span id="tmn">23,000</span> high waters of 1983–2015 is measured from that year's running mean level, then put on the mean level you choose. This assumes the storm climate stays as it was, which is what published attribution studies find for the last century. Bars: observed floods per year (ISPRA). From 2020 the barriers keep most of them out of the lagoon.</figcaption>
+  </figure>
+  <div class="col">
+    <p>Run that on history. Of the 49 high waters that reached 110 cm in 2010–2015, <span class="mono">9</span> would have done so at the mean level of the 1980s, and <span class="mono">2</span> at the level of 1897.</p>
+  </div>
+</section>
+
+<section id="do" data-nav="do( )">
+  <div class="col">
+    <span class="eyebrow">The causal part</span>
+    <h2>Switch a cause off and watch the square</h2>
+    <p>Because the model is a sum of physical terms, removing one is a clean operation. Pick a storm, then switch causes off. The water in Piazza San Marco follows.</p>
+  </div>
+  <figure class="lab wide">
+    <div class="controls" id="doev"></div>
+    <div class="dogrid">
+      <div class="dag" id="dag"></div>
+      <div class="stack">
+        <canvas id="marco" class="chart" height="330" aria-label="Section through Piazza San Marco with the water level"></canvas>
+        <div class="doread"><span class="v" id="dolevel"></span><span id="dotext" class="muted"></span></div>
+      </div>
+    </div>
+    <figcaption>Levels are at the storm's observed peak. The split of the mean-level rise into "sea" and "land" uses the Trieste comparison above. "Unresolved" is what the model missed. The MOSE switch caps the lagoon at 90 cm for illustration: barriers are raised when 110 cm is forecast and the lagoon stays below that. Pavement heights in the drawing are approximate. Share of footways flooded: Comune di Venezia altimetry, 2009.</figcaption>
+  </figure>
+  <div class="col">
+    <p class="aside"><b>What these switches do not mean.</b> Wind and low pressure are two children of the same storm. Switching the wind off while leaving the pressure on describes a world that does not occur. The regression shows it: on its own, pressure appears to lift the sea 1.27 cm per hectopascal, when hydrostatics says 1.0. The extra is wind arriving with the low. Even the full model cannot fully pull them apart from observations, and I do not claim it does.</p>
+  </div>
+</section>
+
+<section id="mose" data-nav="MOSE">
+  <div class="col">
+    <span class="eyebrow">The intervention that exists</span>
+    <h2>Since October 2020, someone can set the lagoon's level by hand</h2>
+    <p>MOSE is 78 steel gates across the three inlets. Raised, they cut the lagoon off from the sea. For a causal analyst that is a rare thing: the natural experiment was actually built. The sea keeps flooding on schedule. The city does not.</p>
+  </div>
+  <figure class="lab two">
+    <canvas id="mose1" class="chart" height="300"></canvas>
+    <canvas id="mose2" class="chart" height="300"></canvas>
+    <figcaption>Left: tides of 110 cm or more per year, at the offshore platform and inside the lagoon (ISPRA). Right: barrier raisings per calendar year (Autorità per la Laguna); 2026 runs to 27 November. The operating threshold was lowered from 130 cm to 120 cm in 2023 and to 110 cm in 2024.</figcaption>
+  </figure>
+  <div class="col">
+    <p>On 22 November 2022 the sea reached 204 cm at Malamocco, higher than the 1966 flood in the city. The gates stayed up for about 22 hours. My model, which knows nothing about gates, expects 150 cm at the Lido that morning. The lagoon stayed below flood level.</p>
+    <p>The time machine above now reads differently. Every high water over 110 cm is a raising, and each raising interrupts a working port. At 50 cm more mean level, the sea would cross that line several hundred times a year.</p>
+  </div>
+</section>
+
+<section id="notes" data-nav="Notes">
+  <div class="col">
+    <span class="eyebrow">2020 against 2026</span>
+    <h2>What changed, and what did not</h2>
+    <div class="tablewrap"><table>
+      <thead><tr><th></th><th>2020, by hand</th><th>2026, AI-assisted</th></tr></thead>
+      <tbody>
+        <tr><td>Tide</td><td>Prophet, 9 custom seasonalities</td><td>Harmonic analysis with nodal corrections</td></tr>
+        <tr><td>Weather</td><td>Named as missing</td><td>ERA5 pressure and wind at 6 points, 1983–2025</td></tr>
+        <tr><td>Seiche</td><td>Described in a slide</td><td>Two damped oscillators, periods learned</td></tr>
+        <tr><td>Mean level</td><td>Literature rates subtracted</td><td>Running mean, plus Trieste as a control</td></tr>
+        <tr><td>Causal claims</td><td>A diagram</td><td>Counterfactuals with stated assumptions</td></tr>
+        <tr><td>Test</td><td>2010–2015</td><td>2010–2015, then another gauge 2016–2025</td></tr>
+        <tr><td>Hourly error</td><td class="mono">15.7 cm</td><td class="mono">6.1 cm</td></tr>
+      </tbody>
+    </table></div>
+    <p>The diagram I drew in 2020 was right. Every arrow on it is in the new model. What I lacked was time, weather data, and someone to argue with about which sine wave was really the seasons.</p>
+    <h3>Limits</h3>
+    <ul>
+      <li>The weather is reanalysis, known after the fact. A real forecast inherits the errors of the weather forecast.</li>
+      <li>Hourly lagoon data after 2015 sits behind the city's download wall, so the later years use the sea-side gauge.</li>
+      <li>The surge model is linear in its forcing terms. Tide and surge interact in shallow water, and it ignores that.</li>
+      <li>Peaks are underestimated, and compact cyclones such as November 2019 are invisible at this resolution.</li>
+    </ul>
+    <h3>Sources</h3>
+    <ul class="src">
+      <li>Sea level, Punta della Salute 1983–2015: Centro Previsioni e Segnalazioni Maree, Comune di Venezia.</li>
+      <li>Sea level, Lido Diga Sud 2010–2025: ISPRA, via the <a href="https://www.ioc-sealevelmonitoring.org/station.php?code=VE19">IOC Sea Level Station Monitoring Facility</a>.</li>
+      <li>Wind and pressure: ERA5 (Copernicus/ECMWF), via the <a href="https://open-meteo.com/">Open-Meteo</a> archive.</li>
+      <li>Mean level and flood counts: <a href="https://indicatoriambientali.isprambiente.it/it/laguna-di-venezia/numero-dei-casi-di-alte-maree">ISPRA environmental indicators</a>; Trieste: <a href="https://psmsl.org/data/obtaining/stations/154.php">PSMSL</a>.</li>
+      <li>Barrier raisings: <a href="https://www.autoritalaguna.it/operativita-m-o-s-e/">Autorità per la Laguna</a>. Sea floor: NOAA ETOPO1.</li>
+      <li>Lionello et al. 2021, <a href="https://doi.org/10.5194/nhess-21-2705-2021">Extreme floods of Venice</a>; Zanchettin et al. 2021, <a href="https://doi.org/10.5194/nhess-21-2643-2021">Sea-level rise in Venice</a>; Umgiesser et al. 2021, <a href="https://doi.org/10.5194/nhess-21-2679-2021">The prediction of floods in Venice</a>; Mel et al. 2021, first operations of MOSE; Tosi et al. 2013, <a href="https://doi.org/10.1038/srep02710">natural versus anthropogenic subsidence of Venice</a>.</li>
+    </ul>
+    <p class="muted">Code and data for every number on this page are in the <a href="https://github.com/JotaBlanco/Causal-Venezia-Acqua-Alta/tree/main/ai-assisted-2026">ai-assisted-2026</a> folder of the repository.</p>
+  </div>
+</section>
+
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="story.js"></script>
+</body>
+</html>
