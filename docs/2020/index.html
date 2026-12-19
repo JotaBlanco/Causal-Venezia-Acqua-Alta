@@ -4,21 +4,32 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Venice acqua alta, the 2020 study</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/site.css">
 <style>
-  .wrap { max-width: 1100px; margin: 0 auto; padding: clamp(1.2rem, 4vw, 3rem) clamp(1rem, 4vw, 2rem) 4rem; display: flex; flex-direction: column; gap: 2rem; }
-  nav { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; font-family: var(--mono); font-size: 0.82rem; }
-  .lede { max-width: 62ch; color: var(--muted); }
-  .deck { position: relative; width: 100%; aspect-ratio: 16 / 9.6; border: 1px solid var(--line); background: var(--ink); }
+  /* Same bare style as the landing page: white, system serif, nothing competing with the slides. */
+  :root { color-scheme: light; --ink: #111; --muted: #777; --rule: #ddd; --paper: #fff; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: Georgia, "Times New Roman", serif; font-size: 17px; line-height: 1.5; }
+  a { color: var(--ink); text-underline-offset: 3px; }
+  a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  h1, h3 { font-weight: normal; margin: 0; }
+  h1 { font-size: 1.5rem; }
+  h3 { font-size: 1.05rem; }
+  p { margin: 0; }
+  .muted, .lede { color: var(--muted); }
+  .eyebrow { display: none; }
+  .mono { font-variant-numeric: tabular-nums; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: clamp(1.2rem, 3vw, 2.5rem) clamp(1rem, 4vw, 2rem) 4rem; display: flex; flex-direction: column; gap: 1.5rem; }
+  nav { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; font-size: 0.9rem; }
+  nav a { color: var(--muted); text-decoration: none; }
+  nav a:hover { text-decoration: underline; }
+  .lede { max-width: 62ch; }
+  .deck { position: relative; width: 100%; aspect-ratio: 16 / 9.6; max-height: 82vh; border: 1px solid var(--rule); }
   .deck iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; }
-  table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
-  th, td { text-align: left; padding: 0.45rem 0.6rem 0.45rem 0; border-bottom: 1px solid var(--line); }
-  th { font-family: var(--mono); font-weight: 400; font-size: 0.76rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-  td.num { text-align: right; } th.num { text-align: right; }
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; margin-top: 1.5rem; font-size: 0.92rem; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { text-align: left; padding: 0.4rem 0.6rem 0.4rem 0; border-bottom: 1px solid var(--rule); }
+  th { font-weight: normal; color: var(--muted); font-size: 0.85rem; }
+  td.num, th.num { text-align: right; }
   ol { margin: 0; padding-left: 1.2rem; display: flex; flex-direction: column; gap: 0.3rem; }
   .tablewrap { overflow-x: auto; }
 </style>
@@ -26,9 +37,9 @@
 <body>
 <div class="wrap">
   <nav><a href="../">← Both studies</a><a href="../2026/">The 2026 study →</a></nav>
-  <header style="display:flex;flex-direction:column;gap:0.8rem">
+  <header style="display:flex;flex-direction:column;gap:0.4rem">
     <span class="eyebrow">June 2020 · no AI involved</span>
-    <h1 style="font-size:clamp(2.2rem,5vw,3.6rem)">The original study</h1>
+    <h1>The original study, June 2020</h1>
     <p class="lede">A take-home exercise for causaLens, done over a few days in June 2020. The deck below is the presentation exactly as it was delivered. The notebooks and data in the repository are untouched since then.</p>
   </header>
   <div class="deck">
