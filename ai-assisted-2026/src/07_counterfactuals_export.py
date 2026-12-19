@@ -165,9 +165,9 @@ dump("model.json", {"board": board, "external": ext, "prophet2020": {"r2_test": 
 wk = ps["2012-10-25":"2012-11-14"]
 dump("week.json", {"t0": str(wk.index[0]) + "Z", "obs": r1(wk.obs), "tide": r1(wk.tide + wk.base), "pred": r1(wk.pred_osc)})
 
-# bathymetry for the 3-D basin (ETOPO1, 0.1 degree)
+# bathymetry for the 3-D basin (ETOPO1, 0.05 degree)
 b = pd.read_csv(RAW / "etopo1_adriatic.csv", skiprows=[1]); b["latitude"] = b.latitude.round(2); b["longitude"] = b.longitude.round(2)
-g = b.pivot(index="latitude", columns="longitude", values="altitude").iloc[::2, ::2]
+g = b.pivot(index="latitude", columns="longitude", values="altitude")
 dump("bathy.json", {"lats": g.index.tolist(), "lons": g.columns.tolist(), "z": g.values.astype(int).tolist()})
 
 # astronomical tide for the landing page clock (hourly, UTC, cm about mean level)
